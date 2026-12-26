@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spendly | Personal Finance &amp; Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-presenter.css">
+</head>
+<body data-ai-mode="spendly">
+
+<!-- CINEMATIC INTRO START -->
+<section id="cinematic-intro">
+
+    <div class="intro-background"></div>
+
+    <a href="https://codenishu-a11y.github.io/Nishu-Portfolio/#projects" class="back-to-portfolio intro-back-link">
+        ← Back to Portfolio
+    </a>
+
+    <div class="intro-content">
+
+        <p class="intro-eyebrow">A NEW WAY TO MANAGE MONEY</p>
+
+        <h1 class="intro-logo">SPENDLY<span>.</span></h1>
+
+        <h2 class="intro-tagline">
+            Your Money. Your Control.
+        </h2>
+
+        <p class="intro-description">
+            A personal finance management experience
+            designed to make tracking income, expenses
+            and spending habits simpler.
+        </p>
+
+        <div class="intro-tech">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JAVASCRIPT</span>
+            <span>CHART.JS</span>
+        </div>
+
+        <button id="enter-spendly" type="button">
+            EXPLORE SPENDLY →
+        </button>
+
+        <button id="skip-intro" type="button">
+            Skip Intro
+        </button>
+
+    </div>
+
+    <div class="intro-footer">
+        PERSONAL FINANCE MANAGEMENT
+    </div>
+
+</section>
+<!-- CINEMATIC INTRO END -->
+
+<!-- PROJECT OVERVIEW START -->
+<section id="project-overview">
+
+    <div class="overview-content">
+
+        <p class="overview-label">INTRODUCING THE PROJECT</p>
+
+        <h1>
+            More Than Just
+            <span>Expense Tracking.</span>
+        </h1>
+
+        <p class="overview-description">
+            Spendly is a personal finance management
+            web application that helps users track income,
+            monitor expenses, analyse spending patterns
+            and understand their financial habits.
+        </p>
+
+        <div class="overview-grid">
+
+            <div class="overview-card">
+                <span>01</span>
+                <h3>THE PROBLEM</h3>
+                <p>
+                    Managing daily expenses manually can
+                    make it difficult to understand where
+                    money is being spent.
+                </p>
+            </div>
+
+            <div class="overview-card">
+                <span>02</span>
+                <h3>THE SOLUTION</h3>
+                <p>
+                    Spendly brings income, expenses and
+                    financial insights together in one
+                    simple dashboard.
+                </p>
+            </div>
+
+            <div class="overview-card">
+                <span>03</span>
+                <h3>THE OBJECTIVE</h3>
+                <p>
+                    To make personal finance tracking
+                    easier, organised and more
+                    understandable.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="overview-actions">
+            <button id="continue-overview" type="button">
+                DISCOVER HOW IT WORKS →
+            </button>
+            <button id="overview-to-dashboard" class="secondary-stage-btn" type="button">
+                OPEN DASHBOARD
+            </button>
+        </div>
+
+    </div>
+
+    <div class="overview-footer">
+        SPEND SMARTER. LIVE BETTER.
+    </div>
+
+</section>
+<!-- PROJECT OVERVIEW END -->
+
+<!-- HOW SPENDLY WORKS START -->
+<section id="how-it-works">
+
+    <div class="works-container">
+
+        <p class="works-label">THE EXPERIENCE</p>
+
+        <h1 class="works-heading">
+            How <span>Spendly</span> Works
+        </h1>
+
+        <p class="works-description">
+            Take control of your finances through
+            four simple steps.
+        </p>
+
+        <div class="works-progress">
+            <div class="progress-line">
+                <div id="progress-fill"></div>
+            </div>
+            <div class="progress-dots">
+                <span class="progress-dot active" data-step="0">01</span>
+                <span class="progress-dot" data-step="1">02</span>
+                <span class="progress-dot" data-step="2">03</span>
+                <span class="progress-dot" data-step="3">04</span>
+            </div>
+        </div>
+
+        <div class="works-card" id="works-card">
+
+            <div class="works-number" id="works-number">
+                01
+            </div>
+
+            <div class="works-icon" id="works-icon">
+                💰
+            </div>
+
+            <p class="works-step" id="works-step">
+                STEP 01 — INCOME MANAGEMENT
+            </p>
+
+            <h2 id="works-title">
+                Track Your Income
+            </h2>
+
+            <p id="works-text">
+                Add your income sources and keep
+                track of the money coming in.
+                Stay informed about your earnings
+                in one organised place.
+            </p>
+
+            <div class="works-navigation">
+
+                <button id="works-prev" type="button" disabled>
+                    ← PREVIOUS
+                </button>
+
+                <button id="works-next" type="button">
+                    NEXT STEP →
+                </button>
+
+            </div>
+
+        </div>
+
+        <button id="continue-to-features" type="button">
+            LAUNCH LIVE DASHBOARD →
+        </button>
+
+    </div>
+
+    <div class="works-footer">
+        SMART FINANCIAL MANAGEMENT
+    </div>
+
+</section>
+<!-- HOW SPENDLY WORKS END -->
+
+<div class="dashboard" id="spendly-dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">Spendly<span>.</span></h2>
+
+            <nav>
+                <a href="#dashboard-top" class="active">Dashboard</a>
+                <a href="#transactions-section">Transactions</a>
+                <a href="#analytics-section">Analytics</a>
+                <a href="#project-overview" id="nav-overview-link">Project Overview</a>
+                <a href="https://codenishu-a11y.github.io/Nishu-Portfolio/#projects" class="portfolio-nav-link">← Back to Portfolio</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Personal Finance Manager</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard-top">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">WELCOME BACK</p>
+                <h1>My Dashboard</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="https://codenishu-a11y.github.io/Nishu-Portfolio/#projects" class="back-pill">← Portfolio</a>
+                <div class="profile" title="Nishu Patil">NP</div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary" id="summary-section">
+            <div class="card">
+                <p>Total Balance</p>
+                <h2 id="balance">₹40,000</h2>
+                <span>Available balance</span>
+            </div>
+
+            <div class="card">
+                <p>Total Income</p>
+                <h2 id="income">₹40,000</h2>
+                <span>Monthly income</span>
+            </div>
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h2 id="expenses">₹0</h2>
+                <span>Monthly spending</span>
+            </div>
+        </section>
+
+        <!-- Transactions & Forms -->
+        <section class="transactions" id="transactions-section">
+            <section class="income-section">
+                <h2>Add New Income</h2>
+
+                <form id="income-form" novalidate>
+                    <input
+                        type="text"
+                        id="income-name"
+                        placeholder="Income source (e.g. Salary)"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="income-amount"
+                        placeholder="Amount (₹)"
+                        min="0.01"
+                        step="any"
+                        inputmode="decimal"
+                        required
+                    >
+
+                    <button type="submit">+ Add Income</button>
+                </form>
+                <p class="form-feedback" id="income-feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <h2 class="expense-heading">Add New Expense</h2>
+
+            <form id="expense-form" novalidate>
+                <input
+                    type="text"
+                    id="expense-name"
+                    placeholder="Expense name"
+                    autocomplete="off"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="expense-amount"
+                    placeholder="Amount (₹)"
+                    min="0.01"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+
+                <select id="expense-category" required>
+                    <option value="">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit">+ Add Expense</button>
+            </form>
+            <p class="form-feedback" id="expense-feedback" role="status" aria-live="polite"></p>
+
+            <h2 class="history-title">Recent Transactions</h2>
+
+            <div id="transaction-list">
+                <p id="empty-message">No transactions added yet.</p>
+            </div>
+
+            <section class="analytics" id="analytics-section">
+                <h2>Expense Analytics</h2>
+                <p class="analytics-subtitle">Your spending by category</p>
+                <div class="chart-container">
+                    <canvas id="expense-chart"></canvas>
+                </div>
+                <div id="category-breakdown">
+                    <p>No expense data available yet.</p>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+<script src="ai-presenter.js"></script>
+
+</body>
+</html>
