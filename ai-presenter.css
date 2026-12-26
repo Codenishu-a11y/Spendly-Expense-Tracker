@@ -1,0 +1,344 @@
+/* =========================================
+   ANIME AI GIRL PRESENTER (ARIA)
+   Shared across Nishu Portfolio, Spendly & Ethical ML
+========================================= */
+
+.ai-guide-widget {
+    position: fixed;
+    right: 22px;
+    bottom: 18px;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.ai-guide-widget.is-hidden-intro {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(18px);
+}
+
+/* SPEECH BUBBLE */
+
+.ai-guide-bubble {
+    width: 318px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 16px 13px;
+    border-radius: 18px 18px 4px 18px;
+    background: rgba(19, 16, 22, 0.94);
+    border: 1px solid rgba(229, 164, 150, 0.46);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(229, 164, 150, 0.16);
+    backdrop-filter: blur(18px);
+    color: #faf6f4;
+    transform-origin: bottom right;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ai-guide-widget.is-minimized .ai-guide-bubble {
+    display: none;
+}
+
+.ai-guide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ai-guide-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #f6cec4;
+}
+
+.ai-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55e6c1;
+    box-shadow: 0 0 10px #55e6c1;
+    animation: aiPulseDot 1.8s ease-in-out infinite;
+}
+
+.ai-guide-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ai-icon-btn {
+    border: 1px solid rgba(229, 164, 150, 0.28);
+    background: rgba(229, 164, 150, 0.1);
+    color: #f6e7e3;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.ai-icon-btn:hover {
+    background: rgba(229, 164, 150, 0.25);
+    border-color: #e5a496;
+}
+
+.ai-icon-btn.is-active {
+    background: rgba(85, 230, 193, 0.18);
+    border-color: rgba(85, 230, 193, 0.55);
+    color: #7bf3d3;
+}
+
+.ai-guide-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #f1eae8;
+    min-height: 40px;
+}
+
+.ai-guide-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 11px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+}
+
+.ai-guide-step-pill {
+    font-size: 10px;
+    color: #a89ea2;
+    letter-spacing: 0.7px;
+}
+
+.ai-footer-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ai-tour-btn {
+    border: 1px solid rgba(85, 230, 193, 0.42);
+    border-radius: 999px;
+    padding: 6px 11px;
+    background: rgba(85, 230, 193, 0.1);
+    color: #6ef0ce;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.ai-tour-btn.is-active,
+.ai-tour-btn:hover {
+    background: rgba(85, 230, 193, 0.24);
+}
+
+.ai-next-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: linear-gradient(120deg, #d4897a, #f6cec4);
+    color: #140d0c;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.ai-next-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(229, 164, 150, 0.35);
+}
+
+/* ANIME AVATAR CONTAINER */
+
+.ai-avatar-shell {
+    position: relative;
+    width: 142px;
+    height: 158px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 12px 26px rgba(229, 164, 150, 0.28));
+    transition: transform 0.3s ease;
+}
+
+.ai-avatar-shell:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.ai-guide-widget.is-minimized .ai-avatar-shell {
+    width: 86px;
+    height: 96px;
+}
+
+.ai-avatar-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ANIME CHARACTER ANIMATIONS */
+
+.anime-body {
+    transform-origin: 90px 140px;
+    animation: animeIdleFloat 3.6s ease-in-out infinite;
+}
+
+.anime-head {
+    transform-origin: 90px 92px;
+    animation: animeHeadSway 4.8s ease-in-out infinite;
+}
+
+.anime-hair-back {
+    transform-origin: 90px 44px;
+    animation: animeHairFlow 4.2s ease-in-out infinite;
+}
+
+.anime-eyes {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: animeEyeBlink 4.1s ease-in-out infinite;
+}
+
+.anime-arm-right {
+    transform-origin: 58px 130px;
+    animation: animeArmIdle 3.4s ease-in-out infinite;
+}
+
+.anime-sparkle {
+    animation: animeSparklePulse 2.8s ease-in-out infinite;
+}
+
+/* LIP-SYNC MOUTH STATES */
+
+.anime-mouth {
+    opacity: 0;
+    transition: opacity 0.05s linear;
+}
+
+.ai-guide-widget[data-mouth="closed"] .anime-mouth-closed,
+.ai-guide-widget:not([data-mouth]) .anime-mouth-closed {
+    opacity: 1;
+}
+
+.ai-guide-widget[data-mouth="soft"] .anime-mouth-soft {
+    opacity: 1;
+}
+
+.ai-guide-widget[data-mouth="open"] .anime-mouth-open {
+    opacity: 1;
+}
+
+/* EXPLAINING / SPEAKING MOTION */
+
+.ai-guide-widget.is-speaking .anime-head {
+    animation: animeHeadSpeak 1.35s ease-in-out infinite;
+}
+
+.ai-guide-widget.is-speaking .anime-arm-right {
+    animation: animeArmExplain 0.95s ease-in-out infinite;
+}
+
+.ai-guide-widget.is-speaking .anime-brows {
+    transform: translateY(-1.3px);
+    transition: transform 0.25s ease;
+}
+
+/* KEYFRAMES */
+
+@keyframes aiPulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.3); opacity: 1; }
+}
+
+@keyframes animeIdleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes animeHeadSway {
+    0%, 100% { transform: rotate(0deg); }
+    40% { transform: rotate(-1.8deg); }
+    75% { transform: rotate(1.8deg); }
+}
+
+@keyframes animeHeadSpeak {
+    0%, 100% { transform: rotate(-1.8deg) translateY(0px); }
+    50% { transform: rotate(2.4deg) translateY(-1.5px); }
+}
+
+@keyframes animeHairFlow {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(1.8deg); }
+}
+
+@keyframes animeEyeBlink {
+    0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+    46%, 94% { transform: scaleY(0.06); }
+}
+
+@keyframes animeArmIdle {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(4deg); }
+}
+
+@keyframes animeArmExplain {
+    0%, 100% { transform: rotate(-4deg) translateY(0px); }
+    50% { transform: rotate(14deg) translateY(-3px); }
+}
+
+@keyframes animeSparklePulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 650px) {
+    .ai-guide-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .ai-guide-bubble {
+        width: 276px;
+        padding: 12px 13px;
+    }
+
+    .ai-avatar-shell {
+        width: 108px;
+        height: 122px;
+    }
+
+    .ai-guide-widget.is-minimized .ai-avatar-shell {
+        width: 74px;
+        height: 84px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-guide-widget *,
+    .ai-guide-widget *::before,
+    .ai-guide-widget *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
